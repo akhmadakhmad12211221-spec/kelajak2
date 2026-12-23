@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Panel</title>
+<style>
+:root{
+ --bg:#080d19;
+ --panel:#111a2b;
+ --card:#172238;
+ --text:#f4f7ff;
+ --muted:#94a3b8;
+ --accent:#8b5cf6;
+ --border:#293750;
+ --input:#0d1728;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;min-height:100vh
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+/* LOGIN */
+.login-screen{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ background:radial-gradient(circle at top,#30205e 0%,#080d19 60%);
+}
+.login-card{
+ width:100%;max-width:410px;padding:35px;
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:20px;box-shadow:0 20px 70px #0007;
+}
+.login-logo{text-align:center;margin-bottom:30px}
+.login-logo .icon{font-size:48px}
+.login-logo h1{font-size:27px;margin:12px 0 7px}
+.login-logo p{color:var(--muted);font-size:13px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.field input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid var(--border);background:var(--input);
+ color:var(--text);outline:none
+}
+.field input:focus{border-color:var(--accent)}
+.primary{
+ border:0;border-radius:9px;background:var(--accent);
+ color:white;padding:13px 18px;font-weight:bold;
+}
+.login-button{width:100%;margin-top:5px}
+.error{
+ color:#fb7185;font-size:13px;margin-top:12px;
+ text-align:center;min-height:18px
+}
+
+/* APP */
+.app{display:flex;min-height:100vh}
+.sidebar{
+ position:fixed;left:0;top:0;height:100vh;width:240px;
+ background:var(--panel);border-right:1px solid var(--border);
+ padding:25px 17px;z-index:5
+}
+.logo{font-size:22px;font-weight:bold;margin-bottom:38px}
+.logo span{color:var(--accent)}
+.user-mini{
+ background:var(--card);padding:13px;border-radius:12px;
+ display:flex;align-items:center;gap:10px;margin-bottom:25px;
+}
+.avatar{
+ width:43px;height:43px;border-radius:50%;
+ display:flex;align-items:center;justify-content:center;
+ background:#7044d8;font-size:20px;flex-shrink:0
+}
+.user-mini h4{font-size:13px;margin-bottom:5px}
+.user-mini p{font-size:11px;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:9px}
+.nav button{
+ border:0;background:transparent;color:var(--muted);
+ padding:14px;border-radius:10px;text-align:left;font-size:14px
+}
+.nav button:hover,.nav button.active{
+ background:var(--accent);color:white
+}
+.logout{
+ position:absolute;bottom:25px;left:17px;right:17px;
+ padding:13px;background:#dc2626;color:white;
+ border:0;border-radius:9px;font-weight:bold
+}
+.main{
+ margin-left:240px;width:calc(100% - 240px);padding:28px;
+}
+.topbar{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;margin-bottom:28px;
+}
+.topbar h1{font-size:26px}
+.coin-box{
+ padding:12px 17px;background:var(--card);
+ border:1px solid var(--border);border-radius:10px;
+ color:#facc15;font-weight:bold
+}
+.section{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:22px;margin-bottom:20px
+}
+.section-title{font-size:19px;margin-bottom:18px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:16px;margin-bottom:22px
+}
+.stat{
+ background:var(--card);border:1px solid var(--border);
+ padding:21px;border-radius:13px
+}
+.stat p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.stat h2{font-size:24px}
+.stat .emoji{font-size:24px;margin-bottom:12px}
+.profile{
+ display:flex;align-items:center;gap:18px
+}
+.profile .avatar{width:70px;height:70px;font-size:30px}
+.profile h2{font-size:21px;margin-bottom:7px}
+.profile p{color:var(--muted);font-size:13px}
+.products{
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
+ gap:16px
+}
+.product{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:13px;padding:13px
+}
+.product img{
+ width:100%;height:145px;object-fit:cover;
+ background:var(--input);border-radius:9px;margin-bottom:13px
+}
+.product h3{font-size:16px;margin-bottom:10px}
+.product .price{color:#facc15;font-weight:bold;margin-bottom:13px}
+.product button{width:100%}
+.product button:disabled{opacity:.45;cursor:not-allowed}
+.group-info{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.info{
+ background:var(--card);padding:16px;border-radius:10px
+}
+.info p{color:var(--muted);font-size:12px;margin-bottom:9px}
+.info h3{font-size:16px}
+.empty{color:var(--muted);text-align:center;padding:30px}
+.history-row{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:14px 0;border-bottom:1px solid var(--border);
+ font-size:13px
+}
+.history-row small{color:var(--muted)}
+.history-row strong{color:#facc15;white-space:nowrap}
+.notice{
+ background:#31234f;color:#ddd6fe;
+ padding:13px;border-radius:9px;font-size:12px;
+ margin-bottom:17px
+}
+.toast{
+ position:fixed;right:20px;bottom:20px;
+ background:#16a34a;color:white;padding:15px 20px;
+ border-radius:10px;z-index:20;display:none
+}
+@media(max-width:800px){
+ .sidebar{width:190px}
+ .main{margin-left:190px;width:calc(100% - 190px);padding:18px}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .app{display:block}
+ .sidebar{
+ position:static;width:100%;height:auto;padding:15px
+ }
+ .logo{margin-bottom:15px}
+ .user-mini{margin-bottom:12px}
+ .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ .nav button{text-align:center;padding:10px 3px;font-size:11px}
+ .logout{position:static;width:100%;margin-top:12px}
+ .main{margin:0;width:100%;padding:15px}
+ .topbar h1{font-size:20px}
+ .stats{gap:9px}
+ .stat{padding:13px}
+ .stat h2{font-size:19px}
+ .group-info{grid-template-columns:1fr 1fr}
+ .login-card{padding:25px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+ <div class="login-card">
+  <div class="login-logo">
+   <div class="icon">🎓</div>
+   <h1>Student Panel</h1>
+   <p>Shaxsiy kabinetingizga xush kelibsiz!</p>
+  </div>
+  <form id="loginForm">
+   <div class="field">
+    <label>Login</label>
+    <input id="username" autocomplete="username" required placeholder="Loginingizni kiriting">
+   </div>
+   <div class="field">
+    <label>Parol</label>
+    <input id="userPassword" type="password" autocomplete="current-password" required placeholder="Parolingizni kiriting">
+   </div>
+   <button class="primary login-button">Kirish →</button>
+   <div class="error" id="loginError"></div>
+  </form>
+ </div>
+</div>
+
+<!-- STUDENT APP -->
+<div class="app hidden" id="studentApp">
+
+ <aside class="sidebar">
+  <div class="logo">STUDENT<span> PANEL</span></div>
+
+  <div class="user-mini">
+   <div class="avatar">👨‍🎓</div>
+   <div>
+    <h4 id="sideName">O'quvchi</h4>
+    <p id="sideGroup">Guruh</p>
+   </div>
+  </div>
+
+  <nav class="nav">
+   <button class="active" data-page="dashboard">🏠 Dashboard</button>
+   <button data-page="profile">👤 Profil</button>
+   <button data-page="shop">🛍️ Shop</button>
+   <button data-page="group">👥 Guruhim</button>
+  </nav>
+
+  <button class="logout" id="logout">↪ Chiqish</button>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <h1 id="pageTitle">Dashboard</h1>
+   <div class="coin-box">🪙 <span id="topCoins">0</span> Coin</div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="page" id="dashboard">
+   <div class="section">
+    <div class="profile">
+     <div class="avatar">👨‍🎓</div>
+     <div>
+      <h2 id="welcomeName">Salom!</h2>
+      <p>Student Panel'ga xush kelibsiz!</p>
+     </div>
+    </div>
+   </div>
+
+   <div class="stats">
+    <div class="stat">
+     <div class="emoji">🪙</div>
+     <p>Mening coinlarim</p>
+     <h2 id="dashboardCoins">0</h2>
+    </div>
+    <div class="stat">
+     <div class="emoji">📚</div>
+     <p>Mening kursim</p>
+     <h2 id="dashboardCourse">-</h2>
+    </div>
+    <div class="stat">
+     <div class="emoji">🛍️</div>
+     <p>Xaridlarim</p>
+     <h2 id="dashboardPurchases">0</h2>
+    </div>
+   </div>
+
+   <div class="section">
+    <h2 class="section-title">👋 Shaxsiy ma'lumotlar</h2>
+    <div class="group-info">
+     <div class="info"><p>Ism familiya</p><h3 id="dashboardName">-</h3></div>
+     <div class="info"><p>Telefon</p><h3 id="dashboardPhone">-</h3></div>
+     <div class="info"><p>Guruh</p><h3 id="dashboardGroup">-</h3></div>
+     <div class="info"><p>Login</p><h3 id="dashboardLogin">-</h3></div>
+    </div>
+   </div>
+
+   <div class="section">
+    <h2 class="section-title">🛍️ Shopdan tavsiya</h2>
+    <div class="products" id="dashboardProducts"></div>
+   </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="page hidden" id="profile">
+   <div class="section">
+    <h2 class="section-title">👤 Mening profilim</h2>
+    <div class="profile">
+     <div class="avatar">👨‍🎓</div>
+     <div>
+      <h2 id="profileName">-</h2>
+      <p id="profileGroup">-</p>
+     </div>
+    </div>
+    <br>
+    <div class="group-info">
+     <div class="info"><p>Telefon raqami</p><h3 id="profilePhone">-</h3></div>
+     <div class="info"><p>Login</p><h3 id="profileLogin">-</h3></div>
+     <div class="info"><p>Coin balansi</p><h3 id="profileCoins">0</h3></div>
+     <div class="info"><p>Kurs</p><h3 id="profileCourse">-</h3></div>
+    </div>
+    <p class="notice" style="margin-top:17px">Shaxsiy ma'lumotlarni o'zgartirish uchun administratorga murojaat qiling.</p>
+   </div>
+
+   <div class="section">
+    <h2 class="section-title">📦 Xaridlar tarixi</h2>
+    <div id="purchaseHistory"></div>
+   </div>
+  </section>
+
+  <!-- SHOP -->
+  <section class="page hidden" id="shop">
+   <div class="section">
+    <h2 class="section-title">🛍️ Coin Shop</h2>
+    <div class="notice">Mahsulotni sotib olish uchun yetarli coin bo'lishi kerak. Xarid qilinganda coin avtomatik ayriladi.</div>
+    <div class="products" id="shopProducts"></div>
+   </div>
+  </section>
+
+  <!-- GROUP -->
+  <section class="page hidden" id="group">
+   <div class="section">
+    <h2 class="section-title">👥 Mening guruhim</h2>
+    <div id="groupDetails"></div>
+   </div>
+  </section>
+
+ </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function read(key){
+ try{return JSON.parse(localStorage.getItem(key))||[]}
+ catch{return []}
+}
+function write(key,value){
+ localStorage.setItem(key,JSON.stringify(value));
+}
+function safe(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+let currentStudent=null;
+let purchaseHistory=[];
+
+function getStudents(){return read('admin_students')}
+function getGroups(){return read('admin_groups')}
+function getProducts(){return read('admin_products')}
+
+function findCurrentStudent(){
+ if(!currentStudent)return null;
+ return getStudents().find(s=>s.id===currentStudent.id)||null;
+}
+
+function showToast(message){
+ $('toast').textContent=message;
+ $('toast').style.display='block';
+ setTimeout(()=>$('toast').style.display='none',2500);
+}
+
+// LOGIN
+$('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();
+
+ const login=$('username').value.trim();
+ const password=$('userPassword').value;
+
+ const students=getStudents();
+
+ const student=students.find(s=>
+  s.login===login && s.password===password
+ );
+
+ if(!student){
+  $('loginError').textContent='Login yoki parol noto‘g‘ri!';
+  return;
+ }
+
+ currentStudent=student;
+ $('loginError').textContent='';
+ $('loginScreen').classList.add('hidden');
+ $('studentApp').classList.remove('hidden');
+
+ renderAll();
+});
+
+// LOGOUT
+$('logout').onclick=()=>{
+ currentStudent=null;
+ purchaseHistory=[];
+ $('studentApp').classList.add('hidden');
+ $('loginScreen').classList.remove('hidden');
+ $('loginForm').reset();
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ $('dashboard').classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ document.querySelector('[data-page="dashboard"]').classList.add('active');
+ $('pageTitle').textContent='Dashboard';
+};
+
+// NAVIGATION
+document.querySelectorAll('.nav button').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  $(btn.dataset.page).classList.remove('hidden');
+
+  const titles={
+   dashboard:'Dashboard',
+   profile:'Mening profilim',
+   shop:'Coin Shop',
+   group:'Mening guruhim'
+  };
+  $('pageTitle').textContent=titles[btn.dataset.page];
+  renderAll();
+ };
+});
+
+// DASHBOARD
+function renderDashboard(){
+ const s=findCurrentStudent();
+ if(!s){
+  logoutDueToMissing();
+  return;
+ }
+
+ const fullName=safe(s.first+' '+s.last);
+ const coins=Number(s.coins)||0;
+ const purchases=purchaseHistory.length;
+ const group=getGroups().find(g=>g.name===s.group);
+
+ $('sideName').textContent=s.first+' '+s.last;
+ $('sideGroup').textContent=s.group||'Guruh biriktirilmagan';
+ $('welcomeName').textContent='Salom, '+s.first+'!';
+ $('topCoins').textContent=coins.toLocaleString('uz-UZ');
+ $('dashboardCoins').textContent=coins.toLocaleString('uz-UZ');
+ $('dashboardCourse').textContent=group?.course||'-';
+ $('dashboardPurchases').textContent=purchases;
+
+ $('dashboardName').textContent=s.first+' '+s.last;
+ $('dashboardPhone').textContent=s.phone||'-';
+ $('dashboardGroup').textContent=s.group||'-';
+ $('dashboardLogin').textContent=s.login;
+
+ const products=getProducts().slice(0,3);
+ $('dashboardProducts').innerHTML=products.length?
+ products.map(p=>productCard(p)).join(''):
+ '<div class="empty">Hozircha mahsulot yo‘q.</div>';
+}
+
+// PROFILE
+function renderProfile(){
+ const s=findCurrentStudent();
+ if(!s)return;
+
+ $('profileName').textContent=s.first+' '+s.last;
+ $('profileGroup').textContent=s.group||'Guruh yo‘q';
+ $('profilePhone').textContent=s.phone||'-';
+ $('profileLogin').textContent=s.login;
+ $('profileCoins').textContent=(Number(s.coins)||0).toLocaleString('uz-UZ');
+
+ const group=getGroups().find(g=>g.name===s.group);
+ $('profileCourse').textContent=group?.course||'-';
+
+ $('purchaseHistory').innerHTML=purchaseHistory.length?
+ [...purchaseHistory].reverse().map(p=>`
+ <div class="history-row">
+  <div>
+   <b>${safe(p.name)}</b><br>
+   <small>${safe(p.date)}</small>
+  </div>
+  <strong>-${Number(p.coins)} 🪙</strong>
+ </div>`).join(''):
+ '<div class="empty">Hozircha xaridlar yo‘q.</div>';
+}
+
+// PRODUCT CARD
+function productCard(p){
+ const coins=Number(p.coins)||0;
+ const balance=Number(findCurrentStudent()?.coins)||0;
+ const image=p.image||'https://placehold.co/400x250?text=Product';
+
+ return `
+ <div class="product">
+  <img src="${safe(image)}" alt="${safe(p.name)}">
+  <h3>${safe(p.name)}</h3>
+  <div class="price">🪙 ${coins.toLocaleString('uz-UZ')} Coin</div>
+  <button class="primary" onclick="buyProduct('${safe(p.id)}')" ${balance<coins?'disabled':''}>
+   ${balance<coins?'Coin yetarli emas':'Sotib olish'}
+  </button>
+ </div>`;
+}
+
+// SHOP
+function renderShop(){
+ const products=getProducts();
+ $('shopProducts').innerHTML=products.length?
+ products.map(p=>productCard(p)).join(''):
+ '<div class="empty">Admin hali mahsulot qo‘shmagan.</div>';
+}
+
+// PURCHASE
+function buyProduct(id){
+ const s=findCurrentStudent();
+ const product=getProducts().find(p=>p.id===id);
+
+ if(!s||!product)return;
+
+ const cost=Number(product.coins)||0;
+ const balance=Number(s.coins)||0;
+
+ if(balance<cost){
+  showToast('Coin yetarli emas!');
+  return;
+ }
+
+ if(!confirm(product.name+' mahsulotini sotib olasizmi?'))return;
+
+ // Admin paneldagi o'quvchi coinini yangilash
+ const students=getStudents();
+ const index=students.findIndex(x=>x.id===s.id);
+
+ if(index===-1){
+  showToast('O‘quvchi topilmadi!');
+  logoutDueToMissing();
+  return;
+ }
+
+ if((Number(students[index].coins)||0)<cost){
+  showToast('Coin balansi o‘zgargan. Qayta tekshiring.');
+  renderAll();
+  return;
+ }
+
+ students[index].coins=(Number(students[index].coins)||0)-cost;
+ write('admin_students',students);
+
+ // Xarid tarixini saqlash
+ purchaseHistory.push({
+  id:Date.now(),
+  name:product.name,
+  coins:cost,
+  date:new Date().toLocaleString('uz-UZ')
+ });
+
+ showToast('Xarid muvaffaqiyatli amalga oshdi! 🎉');
+ renderAll();
+}
+
+// GROUP
+function renderGroup(){
+ const s=findCurrentStudent();
+ if(!s)return;
+
+ const g=getGroups().find(x=>x.name===s.group);
+
+ if(!g){
+  $('groupDetails').innerHTML='<div class="empty">Sizga hali guruh biriktirilmagan.</div>';
+  return;
+ }
+
+ $('groupDetails').innerHTML=`
+ <div class="group-info">
+  <div class="info"><p>Guruh nomi</p><h3>${safe(g.name)}</h3></div>
+  <div class="info"><p>Kurs</p><h3>${safe(g.course)}</h3></div>
+  <div class="info"><p>Dars boshlanishi</p><h3>🕒 ${safe(g.start)}</h3></div>
+  <div class="info"><p>Dars tugashi</p><h3>🕒 ${safe(g.end)}</h3></div>
+  <div class="info"><p>Dars kunlari</p><h3>📅 ${safe(g.days)}</h3></div>
+ </div>`;
+}
+
+function logoutDueToMissing(){
+ alert('O‘quvchi admin paneldan o‘chirilgan yoki topilmadi.');
+ $('logout').click();
+}
+
+// RENDER
+function renderAll(){
+ if(!currentStudent)return;
+ renderDashboard();
+ renderProfile();
+ renderShop();
+ renderGroup();
+}
+
+// Boshqa tabda admin coin yoki ma'lumot o'zgartirsa yangilash
+window.addEventListener('storage',e=>{
+ if(!currentStudent)return;
+
+ if(e.key==='admin_students'){
+  const updated=findCurrentStudent();
+  if(!updated){
+   logoutDueToMissing();
+   return;
+  }
+  renderAll();
+ }
+ if(e.key==='admin_products'||e.key==='admin_groups'){
+  renderAll();
+ }
+});
+</script>
+</body>
+</html>
